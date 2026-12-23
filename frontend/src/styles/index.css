@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+:root {
+  --midnight-navy: #010737;
+  --deep-navy: #0E1C42;
+  --royal-navy: #22396E;
+  --warm-cream: #FCF2D1;
+}
+
+@theme {
+  --color-midnight: #010737;
+  --color-deep-navy: #0E1C42;
+  --color-royal-navy: #22396E;
+  --color-cream: #FCF2D1;
+
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Manrope", system-ui, sans-serif;
+  --font-devanagari: "Noto Serif Devanagari", serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--midnight-navy);
+    color: var(--warm-cream);
+    font-family: "Manrope", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: var(--midnight-navy);
+    color: var(--warm-cream);
+  }
+
+  h1, h2, h3, h4, .font-editorial {
+    font-family: "Cormorant Garamond", Georgia, serif;
+  }
+
+  ::selection {
+    background-color: var(--warm-cream);
+    color: var(--midnight-navy);
+  }
+}
+
+.font-devanagari {
+  font-family: "Noto Serif Devanagari", serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

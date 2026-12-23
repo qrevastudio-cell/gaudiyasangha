@@ -1,0 +1,98 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Branch {
+  id          String   @id @default(cuid())
+  number      Int      @unique
+  name        String
+  slug        String   @unique
+  region      String
+  city        String
+  state       String
+  address     String   @db.Text
+  phone       String?
+  email       String?
+  timings     String?
+  description String   @db.Text
+  isActive    Boolean  @default(false)
+  isVerified  Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([region])
+  @@index([isVerified])
+}
+
+model SacredCentre {
+  id          String  @id @default(cuid())
+  order       String
+  name        String
+  slug        String  @unique
+  location    String
+  description String  @db.Text
+  address     String  @db.Text
+  phone       String?
+  timings     String?
+  imageKey    String
+  isActive    Boolean @default(false)
+  isVerified  Boolean @default(false)
+
+  @@index([isVerified])
+}
+
+model Festival {
+  id          String    @id @default(cuid())
+  name        String
+  slug        String    @unique
+  subtitle    String
+  description String    @db.Text
+  eventDate   String?
+  imageKey    String
+  isPublished Boolean   @default(true)
+
+  @@index([isPublished])
+}
+
+model ContactEnquiry {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  phone     String?
+  subject   String
+  message   String   @db.Text
+  status    String   @default("NEW")
+  createdAt DateTime @default(now())
+
+  @@index([status])
+  @@index([createdAt])
+}
+
+model Donation {
+  id             String   @id @default(cuid())
+  donorName      String
+  donorEmail     String
+  category       String
+  amountPaise    Int
+  currency       String   @default("INR")
+  paymentOrderId String   @unique
+  paymentId      String?  @unique
+  paymentStatus  String   @default("CREATED")
+  createdAt      DateTime @default(now())
+
+  @@index([paymentStatus])
+}
+
+model Admin {
+  id           String   @id @default(cuid())
+  name         String
+  email        String   @unique
+  passwordHash String
+  role         String   @default("EDITOR")
+  createdAt    DateTime @default(now())
+}
